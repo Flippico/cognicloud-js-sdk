@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.2.0] - 2026-12-09
+
+### Added
+- Browser: `engine` on `browser.sessions.create`, `"chrome"`, `"obscura"` or `"auto"`. Leave it out for `auto`. `auto` (default) picks Chrome for headful and profile sessions and falls back to Chrome when Obscura fails to start. The field is sent only when set. Needs browser service 0.18.0.
+- `BrowserSession.engine`: `"chrome"` or `"obscura"` for the engine that runs the session, `null` for sessions started before browser service 0.18.0.
+
 ## [2.1.0] - 2026-11-20
 
 ### Added

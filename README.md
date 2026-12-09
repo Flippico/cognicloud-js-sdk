@@ -201,6 +201,7 @@ await cc.browser.sessions.stop(session.id)
 - Closing the CDP connection does not stop the session. Call `stop` as above.
 - `status` is `active` or `stopped`. `cdpUrl` and `liveUrl` are `null` once the session has stopped. `liveUrl` is a page where a person can watch and take over the browser.
 - `sessions.list()` returns the workspace's sessions, newest first, with `concurrency: { active, limit }`. A start beyond the limit fails with `429` and code `concurrency_limit`.
+- `engine` is `"chrome"`, `"obscura"` or `"auto"`. Leaving it out means `auto`: `auto` (default) picks Chrome for headful and profile sessions and falls back to Chrome when Obscura fails to start. Needs browser service 0.18.0. The session's `engine` says which engine runs it (`null` for sessions started before 0.18.0).
 - Proxy countries, profiles, screen sizes, captcha solving and recording are not available yet. `countries()` and `profiles()` return empty lists, and a start that asks for one of those options fails with `422`.
 
 ## Mail

@@ -107,6 +107,7 @@ const session = {
   solveCaptchas: false,
   recording: false,
   screen: null,
+  engine: null,
   timeoutAt: "2026-10-21T10:15:00Z",
   startedAt: "2026-10-21T10:00:00Z",
   finishedAt: null,
@@ -193,5 +194,29 @@ describe("BrowserApi", () => {
       "https://cognicloud.dev/api/v1/browser/countries",
       "https://cognicloud.dev/api/v1/browser/profiles",
     ])
+  })
+})
+
+describe("browser engine", () => {
+  it("sends engine only when the caller sets it", async () => {
+    const { fetch, calls } = fakeFetch(
+      new Response(JSON.stringify(session), { status: 201 }),
+      new Response(JSON.stringify({ ...session, engine: "chrome" }), { status: 201 }),
+    )
+    const sessions = new CogniCloud({ ...KEYS, fetch }).browser.sessions
+    await sessions.create({ timeoutMinutes: 15 })
+    await sessions.create({ engine: "auto" })
+    expect(JSON.parse(String(calls[0].init.body))).toEqual({ timeoutMinutes: 15 })
+    expect(JSON.parse(String(calls[1].init.body))).toEqual({ engine: "auto" })
+  })
+
+  it("parses the session's engine, including null", async () => {
+    const { fetch } = fakeFetch(
+      new Response(JSON.stringify({ ...session, engine: "chrome" }), { status: 201 }),
+      new Response(JSON.stringify({ ...session, engine: null }), { status: 201 }),
+    )
+    const sessions = new CogniCloud({ ...KEYS, fetch }).browser.sessions
+    expect((await sessions.create({ headful: true })).engine).toBe("chrome")
+    expect((await sessions.create()).engine).toBeNull()
   })
 })

@@ -170,6 +170,8 @@ export type BrowserSession = {
   solveCaptchas: boolean
   recording: boolean
   screen: BrowserScreen | null
+  /** The engine that runs the session. `null` for sessions started before browser service 0.18.0. */
+  engine: "chrome" | "obscura" | null
   timeoutAt: string
   startedAt: string
   finishedAt: string | null
@@ -195,6 +197,11 @@ export type CreateBrowserSessionInput = {
   recording?: boolean
   /** A visible Chrome window instead of a headless one, for sites that turn headless Chrome away. Needs browser service 0.10.0. */
   headful?: boolean
+  /**
+   * `auto` (default) picks Chrome for headful and profile sessions and falls back to Chrome when Obscura fails to start.
+   * Needs browser service 0.18.0.
+   */
+  engine?: "chrome" | "obscura" | "auto"
 }
 
 export type ProxyCountry = { code: string; name: string }
